@@ -1,0 +1,25 @@
+[Unit]
+Description=flattrade_bot Telegram Options Auto-Trader
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tradebot
+Group=tradebot
+WorkingDirectory=/home/tradebot/flattrade_bot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/tradebot/flattrade_bot/.venv/bin/python -m app.main
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+
+# Security hardening (ensure .env and *.session are chmod 0600)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/tradebot/flattrade_bot/data /home/tradebot/flattrade_bot
+ReadOnlyPaths=/home/tradebot/shared
+
+[Install]
+WantedBy=multi-user.target
